@@ -41,7 +41,7 @@ The end goal is not "I watched tutorials". It is:
 | **2** | Karpathy's *Let's build GPT* (part 2): the self-attention math trick, causal `Head`, `MultiHeadAttention`, `FeedForward`, `Block`, full **GPT** → `gpt_dev.ipynb`, `gpt.py` | code from scratch |
 | **3** | [learnpytorch.io](https://www.learnpytorch.io/) **00** (tensors, autograd) + **01** (the PyTorch workflow) | code from scratch |
 | **4** | learnpytorch.io **02** (neural network classification, CNNs) | code from scratch |
-| **5** | learnpytorch.io **03** (transfer learning) — *know it, concepts over from-scratch* + **04** (custom datasets) — *be able to read and explain the code* | read & explain |
+| **5** | learnpytorch.io **03** (transfer learning) *know it, concepts over from-scratch* + **04** (custom datasets) *be able to read and explain the code* | read & explain |
 | **6** | `revision_from_scratch.py`: the full 8-section revision drill | the drill |
 | **7** | `bigram_visual.py` visuals + **mock interview**: explain every block out loud, rewrite the bigram and the GPT in an empty file | interview rehearsal |
 
