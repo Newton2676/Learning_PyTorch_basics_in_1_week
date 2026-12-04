@@ -50,23 +50,23 @@ The end goal is not "I watched tutorials". It is:
 ```text
 .
 ├── README.md                  # you are here
-├── bigram.py                  # Day 1 — the minimum viable language model
-├── gpt_dev.ipynb              # Day 2 — the video's companion notebook, followed end to end
-├── gpt.py                     # Day 2 — the finished GPT (~10.6M params)
-├── revision_from_scratch.py   # Day 6 — the 8-section interview drill (self-contained)
-└── bigram_visual.py           # Day 7 — see every tensor, step by step (10 images)
+├── bigram.py                  # Day 1  the minimum viable language model
+├── gpt_dev.ipynb              # Day 2  the video's companion notebook, followed end to end
+├── gpt.py                     # Day 2  the finished GPT (~10.6M params)
+├── revision_from_scratch.py   # Day 6  the 8-section interview drill (self-contained)
+└── bigram_visual.py           # Day 7  see every tensor, step by step (10 images)
 ```
 
 ## The files
 
-### `bigram.py` — the minimum viable model
+### `bigram.py`  the minimum viable model
 The smallest possible language model: a single `nn.Embedding(vocab_size, vocab_size)`.
 Row *i* holds the logits for the token that follows token *i*. No context at all.
 It teaches the entire skeleton every later model reuses: `forward` →
 `cross_entropy` → `generate` (sample, append, repeat) → the training loop.
 Expected: loss starts at ≈ 4.17 (= `-ln(1/65)`, random guess) and ends around 2.5.
 
-### `gpt_dev.ipynb` — the full video walkthrough
+### `gpt_dev.ipynb`  the full video walkthrough
 The companion Jupyter notebook of the video, followed end to end:
 tokenization, batching with `x`/`y` shifted by one token, the bigram, the
 "mathematical trick" (weighted aggregation via a triangular matrix), v1 → v4
@@ -74,14 +74,14 @@ of self-attention, a hand-rolled `LayerNorm`, up to the full model. Run it
 cell by cell in Jupyter or Colab (`wget` of the dataset included): it is the
 guided tour the two standalone scripts summarize.
 
-### `gpt.py` — the finished GPT
+### `gpt.py`  the finished GPT
 The complete decoder-only transformer: token + position embeddings, `Head`,
 `MultiHeadAttention`, `FeedForward`, `Block` (attention + MLP with LayerNorm
 and residuals), final LayerNorm, LM head, and the autoregressive `generate`
 loop that crops the context to the last `block_size` tokens. ~10.6M parameters;
 val loss ≈ 1.5 on tiny Shakespeare after 5000 iterations on a modern GPU.
 
-### `revision_from_scratch.py` — the drill (the most important file)
+### `revision_from_scratch.py`  the drill (the most important file)
 A single self-contained script that reads like a tutorial and revises like a
 test. It runs the whole journey end to end (bigram → MLP → trick → GPT) on CPU,
 downloads the dataset if missing, and embeds the interview protocol:
@@ -95,8 +95,8 @@ downloads the dataset if missing, and embeds the interview protocol:
 | Section | Topic | Target depth |
 |---------|-------|--------------|
 | 1 | Tokenizer + `get_batch` (targets shifted by one token) | from scratch |
-| 2 | Bigram model + loop + generation — *the vital minimum* | from scratch |
-| 3 | MLP with context (Bengio 2003) — *the real milestone, the bridge to GPT* | from scratch |
+| 2 | Bigram model + loop + generation *the vital minimum* | from scratch |
+| 3 | MLP with context (Bengio 2003) *the real milestone, the bridge to GPT* | from scratch |
 | 4 | The mathematical trick (weighted aggregation) | explain perfectly **and** from scratch |
 | 5 | Causal `Head` (Q, K, V, scaling, masking) | explain with eyes closed, rewrite = bonus |
 | 6 | `MultiHeadAttention` + `FeedForward` + `Block` | read + explain |
@@ -105,10 +105,10 @@ downloads the dataset if missing, and embeds the interview protocol:
 
 Plus an annex of **debug reflexes** (shape mismatches, device mismatches,
 NaN losses, the overfit-one-batch test, forgotten `model.eval()`,
-double-softmax) — re-read it the day before the interview.
+double-softmax)  re-read it the day before the interview.
 
-### `bigram_visual.py` — for those who understand with their eyes
-One image per step, ten steps, saved to a `bigram_viz/` folder — read them **in
+### `bigram_visual.py`  for those who understand with their eyes
+One image per step, ten steps, saved to a `bigram_viz/` folder  read them **in
 order**: the vocabulary (`stoi`/`itos`), the text as one long tensor of
 integers, one `x`/`y` window shifted by a token, the embedding table at init
 (the whole model is *this* table), the forward pass to `(B, T, C)` logits, the
@@ -149,7 +149,7 @@ flowchart LR
 
 ## The "I know" checklist
 
-The bar to clear by the end of the week — without looking anything up:
+The bar to clear by the end of the week  without looking anything up:
 
 - [ ] Why `y` is `x` shifted by exactly one token
 - [ ] Bigram model + training loop + `generate`, from memory, in an empty file
@@ -163,12 +163,12 @@ The bar to clear by the end of the week — without looking anything up:
 
 ## Resources
 
-- [Let's build GPT — Andrej Karpathy (video)](https://www.youtube.com/watch?v=kCc8FmEb1nY)
-- [ng-video-lecture — the official companion notebook](https://github.com/karpathy/ng-video-lecture)
-- [learnpytorch.io — Daniel Bourke, courses 00 to 04](https://www.learnpytorch.io/)
-- [nanoGPT — the production-scale follow-up](https://github.com/karpathy/nanoGPT)
-- [Attention Is All You Need — the transformer paper](https://arxiv.org/abs/1706.03762)
-- [A Neural Probabilistic Language Model — Bengio et al., 2003](https://www.jmlr.org/papers/v3/bengio03a.html)
+- [Let's build GPT  Andrej Karpathy (video)](https://www.youtube.com/watch?v=kCc8FmEb1nY)
+- [ng-video-lecture  the official companion notebook](https://github.com/karpathy/ng-video-lecture)
+- [learnpytorch.io  Daniel Bourke, courses 00 to 04](https://www.learnpytorch.io/)
+- [nanoGPT  the production-scale follow-up](https://github.com/karpathy/nanoGPT)
+- [Attention Is All You Need  the transformer paper](https://arxiv.org/abs/1706.03762)
+- [A Neural Probabilistic Language Model  Bengio et al., 2003](https://www.jmlr.org/papers/v3/bengio03a.html)
 
 ## Credits
 
@@ -178,7 +178,7 @@ and the curriculum borrows from his [Zero to Hero](https://karpathy.ai/zero-to-h
 series and [learnpytorch.io](https://www.learnpytorch.io/). `revision_from_scratch.py`
 and `bigram_visual.py` are my own additions on top of that material.
 
-Built in one focused week — and shared so the next person can do the same.
+Built in one focused week  and shared so the next person can do the same.
 
 <div align="center">
 
