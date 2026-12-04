@@ -2,7 +2,7 @@
 
 # Learning PyTorch Basics in 1 Week
 
-**From zero to coding a GPT from scratch — a focused, deliberate week of PyTorch.**
+**From zero to coding a GPT from scratch a focused, deliberate week of PyTorch.**
 
 Character-level language models, transformers built line by line, and an
 interview-grade revision drill.
