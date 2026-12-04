@@ -132,21 +132,6 @@ python gpt.py                    # Day 2: ~10.6M params that speak Shakespeare
 python revision_from_scratch.py  # Day 6: the full journey, CPU-friendly
 python bigram_visual.py          # Day 7: 10 images in bigram_viz/, read them in order
 ```
-
-## The model in one diagram
-
-```mermaid
-flowchart LR
-  idx["Token ids (B, T)"] --> tok["Token embedding<br/>(B, T, C)"]
-  pos["Position embedding<br/>(T, C)"] --> add(("+"))
-  tok --> add
-  add --> blocks["N × Block<br/>x = x + attn(LN(x))<br/>x = x + mlp(LN(x))"]
-  blocks --> ln["Final LayerNorm"]
-  ln --> head["Linear head"]
-  head --> logits["Logits (B, T, vocab)"]
-  logits --> loss["Cross-entropy vs<br/>next token"]
-```
-
 ## The "I know" checklist
 
 The bar to clear by the end of the week  without looking anything up:
