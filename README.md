@@ -30,7 +30,7 @@ used, organized so someone else can run the same week.
 The end goal is not "I watched tutorials". It is:
 
 > *"Give me an empty file, and I will write a bigram model, an MLP with
-> context, one self-attention head, and a full GPT — and tell you exactly
+> context, one self-attention head, and a full GPT and tell you exactly
 > what every tensor shape means."*
 
 ## The 7-day roadmap
