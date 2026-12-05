@@ -4,8 +4,9 @@
 
 **From zero to coding a GPT from scratch a focused, deliberate week of PyTorch.**
 
-Character-level language models, transformers built line by line, and an
-interview-grade revision drill.
+Character-level language models, transformers built line by line, an
+interview-grade revision drill, and a bug hunt to train your debugging
+instincts.
 
 ![Python](https://img.shields.io/badge/python-3.9%2B-blue)
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.x-ee4c2c)
@@ -33,6 +34,11 @@ The end goal is not "I watched tutorials". It is:
 > context, one self-attention head, and a full GPT and tell you exactly
 > what every tensor shape means."*
 
+Writing from scratch proves you can build; the **bug hunt** in
+`Training Debugging/` proves you can read and debug code you did not write:
+find the silent bugs, narrate the triage out loud, symptom → cause → fix.
+Both faces of the same interview.
+
 ## The 7-day roadmap
 
 | Day | Focus | Level required |
@@ -43,7 +49,7 @@ The end goal is not "I watched tutorials". It is:
 | **4** | learnpytorch.io **02** (neural network classification, CNNs) | code from scratch |
 | **5** | learnpytorch.io **03** (transfer learning) *know it, concepts over from-scratch* + **04** (custom datasets) *be able to read and explain the code* | read & explain |
 | **6** | `revision_from_scratch.py`: the full 8-section revision drill | the drill |
-| **7** | `bigram_visual.py` visuals + **mock interview**: explain every block out loud, rewrite the bigram and the GPT in an empty file | interview rehearsal |
+| **7** | The **bug hunt** in `Training Debugging/` + `bigram_visual.py` visuals + **mock interview**: explain every block out loud, rewrite the bigram and the GPT in an empty file | interview rehearsal |
 
 ## Repository structure
 
@@ -54,7 +60,10 @@ The end goal is not "I watched tutorials". It is:
 ├── gpt_dev.ipynb              # Day 2  the video's companion notebook, followed end to end
 ├── gpt.py                     # Day 2  the finished GPT (~10.6M params)
 ├── revision_from_scratch.py   # Day 6  the 8-section interview drill (self-contained)
-└── bigram_visual.py           # Day 7  see every tensor, step by step (10 images)
+├── bigram_visual.py           # Day 7  see every tensor, step by step (10 images)
+└── Training Debugging/
+    ├── bug_hunt.py            # Day 7  find the 6 bugs (some crash, some are silent)
+    └── SOLUTIONS.md           # only after the hunt, or after 15 min stuck
 ```
 
 ## The files
@@ -118,6 +127,17 @@ integers, one `x`/`y` window shifted by a token, the embedding table at init
 training. Because "each integer picks a row of the table" clicks a lot
 faster as a picture. Bilingual (EN/FR) explanations in the console.
 
+### `Training Debugging/`  the bug hunt (reasoning, not reciting)
+A debugging exercise formatted like a real work brief: *"This script should
+train a small 2-class classifier and reach >90% val accuracy in 200 epochs.
+It doesn't. Find and fix ALL the problems."* Six bugs hide in ~60 lines:
+some crash loudly, the worst ones are **silent**. The rules are the same
+as in an interview: PyTorch docs allowed, no LLM, narrate your triage out
+loud in English, and note the **symptom, the cause, the fix** for every bug
+you catch. There is even a bug hiding in the data itself. `SOLUTIONS.md`
+opens only after the hunt (or after 15 minutes stuck), with the
+ready-to-say English sentence for each bug.
+
 ## Quickstart
 
 ```bash
@@ -131,6 +151,7 @@ python bigram.py                 # Day 1: a model that barely speaks English
 python gpt.py                    # Day 2: ~10.6M params that speak Shakespeare
 python revision_from_scratch.py  # Day 6: the full journey, CPU-friendly
 python bigram_visual.py          # Day 7: 10 images in bigram_viz/, read them in order
+python "Training Debugging/bug_hunt.py"  # Day 7: the bug hunt (docs allowed)
 ```
 ## The "I know" checklist
 
@@ -145,6 +166,7 @@ The bar to clear by the end of the week  without looking anything up:
 - [ ] Multi-head, FeedForward, LayerNorm, residuals: what each one contributes
 - [ ] The full GPT forward pass, with shapes, at the whiteboard
 - [ ] The canonical training loop with `estimate_loss`, `no_grad`, `model.eval()`
+- [ ] The six bugs of the bug hunt: which crash, which are silent, symptom → cause → fix for each
 
 ## Resources
 
