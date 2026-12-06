@@ -63,6 +63,9 @@ Both faces of the same interview.
 ├── bigram_visual.py           # Day 7  see every tensor, step by step (10 images)
 └── Training Debugging/
     ├── bug_hunt.py            # Day 7  find the 6 bugs (some crash, some are silent)
+    ├── gpt_bugs.py            # Day 7  a full GPT that runs but does not train as it should
+    ├── gpt-debug-5-bugs-cachés-3-silencieux-2-crashs.py  # Day 7  5 injected bugs: 3 silent, 2 crashes
+    ├── input.txt              # tiny Shakespeare: the hunts are self-contained
     └── SOLUTIONS.md           # only after the hunt, or after 15 min stuck
 ```
 
@@ -128,15 +131,30 @@ training. Because "each integer picks a row of the table" clicks a lot
 faster as a picture. Bilingual (EN/FR) explanations in the console.
 
 ### `Training Debugging/`  the bug hunt (reasoning, not reciting)
-A debugging exercise formatted like a real work brief: *"This script should
-train a small 2-class classifier and reach >90% val accuracy in 200 epochs.
-It doesn't. Find and fix ALL the problems."* Six bugs hide in ~60 lines:
-some crash loudly, the worst ones are **silent**. The rules are the same
-as in an interview: PyTorch docs allowed, no LLM, narrate your triage out
-loud in English, and note the **symptom, the cause, the fix** for every bug
-you catch. There is even a bug hiding in the data itself. `SOLUTIONS.md`
-opens only after the hunt (or after 15 minutes stuck), with the
-ready-to-say English sentence for each bug.
+Three debugging exercises in rising difficulty, formatted like real work
+briefs. The rules are the same as in an interview: PyTorch docs allowed,
+no LLM, narrate your triage out loud in English, and note the **symptom,
+the cause, the fix** for every bug you catch.
+
+1. **`bug_hunt.py` (warm-up).** *"This script should train a small 2-class
+classifier and reach >90% val accuracy in 200 epochs. It doesn't. Find
+and fix ALL the problems."* Six bugs hide in ~60 lines: some crash
+loudly, the worst are **silent**, and one hides in the data itself.
+`SOLUTIONS.md` opens only after the hunt (or after 15 minutes stuck), with
+the ready-to-say English sentence for each bug.
+2. **`gpt_bugs.py` (level 2).** A full character-level GPT that runs... but
+does not train the way it should. Every deviation from the clean version
+you wrote on Day 6 is a bug. Nothing crashes: the numbers are simply wrong.
+3. **`gpt-debug-5-bugs-cachés-3-silencieux-2-crashs.py` (final boss).**
+Exactly 5 injected bugs: 3 **silent** (the code runs but lies), 2
+**crashes**. The mission, in order: run and observe each symptom BEFORE
+hunting (when? where? which number?), form a hypothesis, localize the
+line, fix, rerun, verify. Bonus: this version uses the fused-QKV
+multi-head formulation, a slightly different flavor of the model than
+the Day 6 one.
+
+The folder is self-contained (`input.txt` included): run the hunts from
+inside it.
 
 ## Quickstart
 
@@ -151,7 +169,11 @@ python bigram.py                 # Day 1: a model that barely speaks English
 python gpt.py                    # Day 2: ~10.6M params that speak Shakespeare
 python revision_from_scratch.py  # Day 6: the full journey, CPU-friendly
 python bigram_visual.py          # Day 7: 10 images in bigram_viz/, read them in order
-python "Training Debugging/bug_hunt.py"  # Day 7: the bug hunt (docs allowed)
+
+cd "Training Debugging"           # the bug hunts are self-contained (input.txt inside)
+python bug_hunt.py                # level 1: the classifier brief, 6 bugs
+python gpt_bugs.py                # level 2: the GPT that trains wrong
+python "gpt-debug-5-bugs-cachés-3-silencieux-2-crashs.py"  # level 3: 3 silent, 2 crashes
 ```
 ## The "I know" checklist
 
@@ -166,7 +188,7 @@ The bar to clear by the end of the week  without looking anything up:
 - [ ] Multi-head, FeedForward, LayerNorm, residuals: what each one contributes
 - [ ] The full GPT forward pass, with shapes, at the whiteboard
 - [ ] The canonical training loop with `estimate_loss`, `no_grad`, `model.eval()`
-- [ ] The six bugs of the bug hunt: which crash, which are silent, symptom → cause → fix for each
+- [ ] Every bug of the three hunts: which crash, which are silent, symptom → cause → fix for each
 
 ## Resources
 
