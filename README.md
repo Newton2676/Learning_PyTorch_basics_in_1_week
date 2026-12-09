@@ -48,7 +48,7 @@ Both faces of the same interview.
 | **3** | [learnpytorch.io](https://www.learnpytorch.io/) **00** (tensors, autograd) + **01** (the PyTorch workflow) | code from scratch |
 | **4** | learnpytorch.io **02** (neural network classification, CNNs) | code from scratch |
 | **5** | learnpytorch.io **03** (transfer learning) *know it, concepts over from-scratch* + **04** (custom datasets) *be able to read and explain the code* | read & explain |
-| **6** | `revision_from_scratch.py`: the full 8-section revision drill | the drill |
+| **6** | `revision_from_scratch.py`: the 8-section revision drill + the interview-ready GPT (pre-norm, vectorized multi-head) | the drill |
 | **7** | The **bug hunt** in `Training Debugging/` + `bigram_visual.py` visuals + **mock interview**: explain every block out loud, rewrite the bigram and the GPT in an empty file | interview rehearsal |
 
 ## Repository structure
@@ -59,7 +59,7 @@ Both faces of the same interview.
 ├── bigram.py                  # Day 1  the minimum viable language model
 ├── gpt_dev.ipynb              # Day 2  the video's companion notebook, followed end to end
 ├── gpt.py                     # Day 2  the finished GPT (~10.6M params)
-├── revision_from_scratch.py   # Day 6  the 8-section interview drill (self-contained)
+├── revision_from_scratch.py   # Day 6  the 8-section drill + the interview GPT (self-contained)
 ├── bigram_visual.py           # Day 7  see every tensor, step by step (10 images)
 └── Training Debugging/
     ├── bug_hunt.py            # Day 7  find the 6 bugs (some crash, some are silent)
@@ -119,6 +119,18 @@ Plus an annex of **debug reflexes** (shape mismatches, device mismatches,
 NaN losses, the overfit-one-batch test, forgotten `model.eval()`,
 double-softmax)  re-read it the day before the interview.
 
+And at the very end of the file, the **interview version of the GPT**,
+written to the standard of a coding round, focused on the two points an
+interviewer will almost always probe: **pre-norm** residual blocks
+(`x = x + attn(ln(x))`, and why the residual stays pure) and a
+**vectorized multi-head attention** (one fused `C → 3C` projection, the
+`(B, T, C) → (B, nh, T, hs)` folding, all heads in one batched
+computation, `contiguous()` before `view`). Karpathy's last 5% (dropout,
+custom init) is deliberately left out as read-only material. Expected:
+val loss ~2.0-2.2, clearly below the bigram's 2.5 ceiling. And the same
+skeleton is then repeated in a **NoComments region**: the bare version is
+the test, the commented one the lesson.
+
 ### `bigram_visual.py`  for those who understand with their eyes
 One image per step, ten steps, saved to a `bigram_viz/` folder  read them **in
 order**: the vocabulary (`stoi`/`itos`), the text as one long tensor of
@@ -149,9 +161,9 @@ you wrote on Day 6 is a bug. Nothing crashes: the numbers are simply wrong.
 Exactly 5 injected bugs: 3 **silent** (the code runs but lies), 2
 **crashes**. The mission, in order: run and observe each symptom BEFORE
 hunting (when? where? which number?), form a hypothesis, localize the
-line, fix, rerun, verify. Bonus: this version uses the fused-QKV
-multi-head formulation, a slightly different flavor of the model than
-the Day 6 one.
+line, fix, rerun, verify. Bonus: this version uses the fused-QKV multi-head
+formulation: the same interview flavor you met at the end of
+`revision_from_scratch.py`.
 
 The folder is self-contained (`input.txt` included): run the hunts from
 inside it.
@@ -187,6 +199,8 @@ The bar to clear by the end of the week  without looking anything up:
 - [ ] One self-attention head: what Q, K, V are, why `1/sqrt(head_size)`, why the causal mask
 - [ ] Multi-head, FeedForward, LayerNorm, residuals: what each one contributes
 - [ ] The full GPT forward pass, with shapes, at the whiteboard
+- [ ] Pre-norm vs post-norm: why `x = x + attn(LN(x))` and not `LN(x + attn(x))`
+- [ ] The vectorized multi-head: one fused `C → 3C` projection, the `(B, T, C) → (B, nh, T, hs)` folding, `contiguous()` before `view`
 - [ ] The canonical training loop with `estimate_loss`, `no_grad`, `model.eval()`
 - [ ] Every bug of the three hunts: which crash, which are silent, symptom → cause → fix for each
 
