@@ -49,7 +49,7 @@ Both faces of the same interview.
 | **4** | learnpytorch.io **02** (neural network classification, CNNs) | code from scratch |
 | **5** | learnpytorch.io **03** (transfer learning) *know it, concepts over from-scratch* + **04** (custom datasets) *be able to read and explain the code* | read & explain |
 | **6** | `revision_from_scratch.py`: the 8-section revision drill + the interview-ready GPT (pre-norm, vectorized multi-head) | the drill |
-| **7** | The **bug hunt** in `Training Debugging/` + `bigram_visual.py` visuals + **mock interview**: explain every block out loud, rewrite the bigram and the GPT in an empty file | interview rehearsal |
+| **7** | The **bug hunts** in `Training Debugging/` + the `pytorch-review` program + `bigram_visual.py` visuals + **mock interview**: explain every block out loud, rewrite the bigram and the GPT in an empty file | interview rehearsal |
 
 ## Repository structure
 
@@ -66,7 +66,8 @@ Both faces of the same interview.
     ├── gpt_bugs.py            # Day 7  a full GPT that runs but does not train as it should
     ├── gpt-debug-5-bugs-cachés-3-silencieux-2-crashs.py  # Day 7  5 injected bugs: 3 silent, 2 crashes
     ├── input.txt              # tiny Shakespeare: the hunts are self-contained
-    └── SOLUTIONS.md           # only after the hunt, or after 15 min stuck
+    ├── SOLUTIONS.md           # only after the hunt, or after 15 min stuck
+    └── pytorch-review/       # the review program: 8 broken files + harness + mock review
 ```
 
 ## The files
@@ -168,6 +169,30 @@ formulation: the same interview flavor you met at the end of
 The folder is self-contained (`input.txt` included): run the hunts from
 inside it.
 
+#### `Training Debugging/pytorch-review/`  the review program (read code like a reviewer)
+A self-contained review gym, CPU-only, one dependency (`torch>=2.0`):
+
+- **`exercises/`** — 8 small *broken* PyTorch files, each with a spec in its
+  docstring (the contract is right, the implementation is not): shapes/layout,
+  numerics, autograd, loss math, the train loop, attention masking, the
+  dataloader, gradient accumulation. Every bug either crashes immediately or,
+  worse, trains anyway just worse.
+- **`check.py`** — the harness: 30 checks over the 8 files. `python check.py`
+  shows what is still broken, `check.py ex03` one file, `--list` every check.
+- **`solutions/`** — the same 8 files fixed, plus `NOTES.md`: for each bug,
+  why it is subtle and how to phrase it in a review.
+- **`mock_review/`** — a realistic unannotated ~180-line training script to
+  review cold in 20 minutes, with `ANSWERS.md` behind it.
+- **`REVIEW_CHECKLIST.md`** — the reading order to internalize: shapes,
+  dtypes/device, autograd, loss, train loop, attention, data.
+
+The method, in 4 phases: (1) review **without running** for 10 min per
+file, spec in hand, write down every suspicion; (2) fix, let the harness
+judge; (3) `diff` against `solutions/`, read `NOTES.md`; (4) the mock
+review. Two passes over the whole set on two different days beat one long
+session. Full rules (never open `solutions/` before phase 3, no
+special-casing the checks) in the folder's own README.
+
 ## Quickstart
 
 ```bash
@@ -186,6 +211,10 @@ cd "Training Debugging"           # the bug hunts are self-contained (input.txt 
 python bug_hunt.py                # level 1: the classifier brief, 6 bugs
 python gpt_bugs.py                # level 2: the GPT that trains wrong
 python "gpt-debug-5-bugs-cachés-3-silencieux-2-crashs.py"  # level 3: 3 silent, 2 crashes
+
+cd "Training Debugging/pytorch-review"
+python check.py               # the review program: what is still broken
+python check.py ex05          # one exercise only
 ```
 ## The "I know" checklist
 
